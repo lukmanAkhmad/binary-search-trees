@@ -7,3 +7,11 @@ function Node(leftChildValue = null, rightChildrenValue = null) {
     rightChild,
   };
 }
+
+function Tree(arr) {
+  const root = buildTree();
+
+  return {
+    root,
+  };
+}
