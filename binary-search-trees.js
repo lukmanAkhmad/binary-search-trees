@@ -1,4 +1,4 @@
-function Node(leftChildValue, rightChildrenValue) {
+function Node(leftChildValue = null, rightChildrenValue = null) {
   let leftChild = leftChildValue;
   let rightChild = rightChildrenValue;
 
@@ -7,5 +7,3 @@ function Node(leftChildValue, rightChildrenValue) {
     rightChild,
   };
 }
-
-
