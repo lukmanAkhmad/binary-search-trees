@@ -10,6 +10,34 @@ function Node(dataVal = null) {
   };
 }
 
+const Queue = () => {
+  let items = {};
+  let headIndex = 0;
+  let tailIndex = 0;
+
+  const enqueue = (item) => {
+    items[tailIndex] = item;
+    tailIndex++;
+  };
+
+  const dequeue = () => {
+    if (isEmpty()) return null;
+
+    const item = items[headIndex];
+
+    delete items[headIndex];
+    headIndex++;
+
+    return item;
+  };
+
+  const isEmpty = () => tailIndex === headIndex;
+
+  const size = () => tailIndex - headIndex;
+
+  return { enqueue, dequeue, isEmpty };
+};
+
 function Tree(arr) {
   const buildTree = (arr) => {
     const sortArrWithoutDuplicate = arr
@@ -38,11 +66,70 @@ function Tree(arr) {
     prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
   };
 
-  const root = buildTree(arr);
+  const getHeight = (root, h) => {
+    if (root === null) return h - 1;
 
+    return Math.max(
+      getHeight(root.leftChild, h + 1),
+      getHeight(root.rightChild, h + 1),
+    );
+  };
+
+  const levelOrder = (root) => {
+    const q = Queue();
+
+    let allNode = [];
+
+    q.enqueue([root, 0]);
+
+    let lastLevel = 0;
+
+    const height = getHeight(root, 0);
+
+    while (!q.isEmpty()) {
+      let [node, lvl] = q.dequeue();
+
+      if (lvl > lastLevel) {
+        lastLevel = lvl;
+      }
+
+      if (lvl > height) break;
+
+      if (node.data !== -1) allNode.push(node.data);
+
+      if (node.data === -1) continue;
+
+      if (node.leftChild === null) {
+        q.enqueue([Node(-1), lvl + 1]);
+      } else {
+        q.enqueue([node.leftChild, lvl + 1]);
+      }
+
+      if (node.rightChild === null) {
+        q.enqueue([Node(-1), lvl + 1]);
+      } else {
+        q.enqueue([node.rightChild, lvl + 1]);
+      }
+    }
+
+    return allNode;
+  };
+
+  const includes = (value) => {
+    const eachNode = levelOrder(root);
+
+    return eachNode.includes(value);
+  };
+
+  const root = buildTree(arr);
   prettyPrint(root);
+
+  return {
+    includes,
+  };
 }
 
-// const arr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
-const arr = [1, 5, 9, 14, 23, 27];
+const arr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
+// const arr = [1, 5, 9, 14, 23, 27];
 const tree = Tree(arr);
+console.log(tree.includes(9));
