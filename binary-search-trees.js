@@ -40,16 +40,47 @@ function Tree(arr) {
   };
 
   const root = buildTree(sortArrWithoutDuplicate);
-  prettyPrint(root);
 
   const includes = (value) => sortArrWithoutDuplicate.includes(value);
 
+  const insert = (value) => {
+    const temp = Node(value);
+
+    if (root === null) return (root = temp);
+
+    let curr = root;
+    while (curr !== null) {
+      if (value < curr.data && curr.leftChild !== null) {
+        curr = curr.leftChild;
+      } else if (value > curr.data && curr.rightChild !== null) {
+        curr = curr.rightChild;
+      } else {
+        break;
+      }
+    }
+
+    if (value < curr.data) {
+      curr.leftChild = temp;
+    } else {
+      curr.rightChild = temp;
+    }
+  };
+
   return {
+    root,
+    prettyPrint,
     includes,
+    insert,
   };
 }
 
 // const arr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 const arr = [1, 5, 9, 14, 23, 27];
 const tree = Tree(arr);
-console.log(tree.includes(900));
+console.log(tree.includes(9));
+console.log("print before insert: ");
+tree.prettyPrint(tree.root);
+tree.insert(11);
+tree.insert(89);
+console.log("print after insert: ");
+tree.prettyPrint(tree.root);
