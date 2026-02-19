@@ -44,6 +44,8 @@ function Tree(arr) {
   const includes = (value) => sortArrWithoutDuplicate.includes(value);
 
   const insert = (value) => {
+    if (includes(value)) return;
+
     const temp = Node(value);
 
     if (root === null) return (root = temp);
@@ -81,6 +83,6 @@ console.log(tree.includes(9));
 console.log("print before insert: ");
 tree.prettyPrint(tree.root);
 tree.insert(11);
-tree.insert(89);
+tree.insert(27);
 console.log("print after insert: ");
 tree.prettyPrint(tree.root);
