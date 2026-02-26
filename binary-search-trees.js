@@ -29,26 +29,37 @@ function Tree(arr) {
     return root;
   };
 
-  const prettyPrint = (node, prefix = "", isLeft = true) => {
-    if (node === null || node === undefined) {
-      return;
+  let root = buildTree(sortArrWithoutDuplicate);
+  prettyPrint(root);
+
+  const includes = (value) => {
+    let curr = root;
+
+    while (curr !== null) {
+      if (value < curr.data) {
+        curr = curr.leftChild;
+      } else if (value > curr.data) {
+        curr = curr.rightChild;
+      } else if (curr.leftChild === null && curr.rightChild === null) {
+        break;
+      } else {
+        break;
+      }
     }
 
-    prettyPrint(node.rightChild, `${prefix}${isLeft ? "│   " : "    "}`, false);
-    console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
-    prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
+    if (curr === null) return false;
+
+    if (curr.data === value) return true;
   };
-
-  const root = buildTree(sortArrWithoutDuplicate);
-
-  const includes = (value) => sortArrWithoutDuplicate.includes(value);
 
   const insert = (value) => {
     if (includes(value)) return;
 
     const temp = Node(value);
 
-    if (root === null) return (root = temp);
+    if (root === null) {
+      root = temp;
+    }
 
     let curr = root;
     while (curr !== null) {
@@ -63,26 +74,112 @@ function Tree(arr) {
 
     if (value < curr.data) {
       curr.leftChild = temp;
-    } else {
+    } else if (value > curr.data) {
       curr.rightChild = temp;
+    }
+
+    prettyPrint(root);
+  };
+
+  const deleteItem = (value) => {
+    if (!includes(value)) return;
+
+    if (root === null) return;
+
+    let parent = null;
+    let curr = root;
+
+    while (curr !== null && curr.data !== value) {
+      console.log("while run");
+      parent = curr;
+      if (value < curr.data) {
+        curr = parent.leftChild;
+      } else if (value > curr.data) {
+        curr = parent.rightChild;
+      }
+    }
+
+    if (curr.leftChild === null && curr.rightChild === null) {
+      console.log("leaf Node run");
+      if (parent === null) {
+        root = null;
+        prettyPrint(root);
+        return;
+      } else if (value < parent.data) {
+        parent.leftChild = null;
+        prettyPrint(root);
+        return;
+      } else if (value > parent.data) {
+        parent.rightChild = null;
+        prettyPrint(root);
+        return;
+      }
+    }
+
+    if (curr.leftChild === null || curr.rightChild === null) {
+      console.log("One child Node run");
+      let child = null;
+
+      curr.leftChild === null
+        ? (child = curr.rightChild)
+        : (child = curr.leftChild);
+
+      if (parent === null) {
+        root = curr.rightChild;
+        prettyPrint(root);
+        return;
+      }
+
+      if (value < parent.data) parent.leftChild = child;
+
+      if (value > parent.data) parent.rightChild = child;
+
+      prettyPrint(root);
+      return;
+    }
+
+    if (curr.leftChild !== null && curr.rightChild !== null) {
+      let succParent = curr;
+      let succ = succParent.rightChild;
+
+      while (succ.leftChild !== null) {
+        succParent = succ;
+        succ = succ.leftChild;
+      }
+
+      curr.data = succ.data;
+      succParent.leftChild = succ.rightChild;
+      prettyPrint(root);
+      return;
     }
   };
 
+
   return {
-    root,
-    prettyPrint,
     includes,
     insert,
+    deleteItem,
   };
 }
 
-// const arr = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
-const arr = [1, 5, 9, 14, 23, 27];
+const prettyPrint = (node, prefix = "", isLeft = true) => {
+  if (node === null || node === undefined) {
+    return;
+  }
+
+  prettyPrint(node.rightChild, `${prefix}${isLeft ? "│   " : "    "}`, false);
+  console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
+  prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
+};
+
+const arr = [1, 7, 4, 23, 2, 3];
+// const arr = [23, 27];
 const tree = Tree(arr);
-console.log(tree.includes(9));
-console.log("print before insert: ");
-tree.prettyPrint(tree.root);
-tree.insert(11);
-tree.insert(27);
-console.log("print after insert: ");
-tree.prettyPrint(tree.root);
+tree.insert(20);
+tree.insert(18);
+tree.insert(19);
+// console.log(tree.includes(9));
+// tree.insert(91);
+// console.log("after delete: ");
+tree.deleteItem(7);
+tree.deleteItem(3);
