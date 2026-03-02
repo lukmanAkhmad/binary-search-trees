@@ -90,7 +90,6 @@ function Tree(arr) {
     let curr = root;
 
     while (curr !== null && curr.data !== value) {
-      console.log("while run");
       parent = curr;
       if (value < curr.data) {
         curr = parent.leftChild;
@@ -100,7 +99,6 @@ function Tree(arr) {
     }
 
     if (curr.leftChild === null && curr.rightChild === null) {
-      console.log("leaf Node run");
       if (parent === null) {
         root = null;
         prettyPrint(root);
@@ -117,7 +115,6 @@ function Tree(arr) {
     }
 
     if (curr.leftChild === null || curr.rightChild === null) {
-      console.log("One child Node run");
       let child = null;
 
       curr.leftChild === null
@@ -200,8 +197,8 @@ const arr = [1, 7, 4, 23, 2, 3];
 // const arr = [23, 1, 22];
 const tree = Tree(arr);
 
-const result = [];
-tree.levelOrderForEach((e) => {
-  result.push(e);
-});
-console.log(result);
+// const result = [];
+// tree.levelOrderForEach((e) => {
+//   result.push(e);
+// });
+// console.log(result);
