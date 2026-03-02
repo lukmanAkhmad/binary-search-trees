@@ -191,12 +191,29 @@ function Tree(arr) {
     inOrder(root);
   };
 
+  const preOrderForEach = (callback) => {
+    if (typeof callback !== "function") {
+      throw new Error("Callback is required");
+    }
+
+    function preOrder(root) {
+      if (root === null) return;
+
+      callback(root.data);
+      preOrder(root.leftChild);
+      preOrder(root.rightChild);
+    }
+
+    preOrder(root);
+  };
+
   return {
     includes,
     insert,
     deleteItem,
     levelOrderForEach,
     inOrderForEach,
+    preOrderForEach,
   };
 }
 
@@ -229,7 +246,12 @@ const result = [];
 //   result.push(e);
 // });
 
-tree.inOrderForEach((e) => {
+// tree.inOrderForEach((e) => {
+//   result.push(e);
+// });
+// console.log(result);
+
+tree.preOrderForEach((e) => {
   result.push(e);
 });
 console.log(result);
