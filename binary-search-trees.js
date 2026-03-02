@@ -154,11 +154,35 @@ function Tree(arr) {
     }
   };
 
+  const levelOrderForEach = (callback) => {
+    if (typeof callback !== "function") {
+      throw new Error("Callback is required");
+    }
+
+    if (root === null) return;
+
+    const queue = [];
+
+    queue.push(root);
+
+    while (queue.length !== 0) {
+      const curr = queue.shift();
+
+      callback(curr.data);
+
+      if (curr.leftChild !== null) queue.push(curr.leftChild);
+
+      if (curr.rightChild !== null) queue.push(curr.rightChild);
+    }
+
+    console.log(result);
+  };
 
   return {
     includes,
     insert,
     deleteItem,
+    levelOrderForEach,
   };
 }
 
@@ -173,13 +197,11 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
 };
 
 const arr = [1, 7, 4, 23, 2, 3];
-// const arr = [23, 27];
+// const arr = [23, 1, 22];
 const tree = Tree(arr);
-tree.insert(20);
-tree.insert(18);
-tree.insert(19);
-// console.log(tree.includes(9));
-// tree.insert(91);
-// console.log("after delete: ");
-tree.deleteItem(7);
-tree.deleteItem(3);
+
+const result = [];
+tree.levelOrderForEach((e) => {
+  result.push(e);
+});
+console.log(result);
