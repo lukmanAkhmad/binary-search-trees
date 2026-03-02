@@ -175,11 +175,28 @@ function Tree(arr) {
     console.log(result);
   };
 
+  const inOrderForEach = (callback) => {
+    if (typeof callback !== "function") {
+      throw new Error("Callback is required");
+    }
+
+    function inOrder(root) {
+      if (root === null) return;
+
+      inOrder(root.leftChild);
+      callback(root.data);
+      inOrder(root.rightChild);
+    }
+
+    inOrder(root);
+  };
+
   return {
     includes,
     insert,
     deleteItem,
     levelOrderForEach,
+    inOrderForEach,
   };
 }
 
@@ -193,12 +210,26 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
 };
 
-const arr = [1, 7, 4, 23, 2, 3];
-// const arr = [23, 1, 22];
+// const arr = [1, 7, 4, 23, 2, 3];
+const arr = [];
 const tree = Tree(arr);
+tree.insert("F");
+tree.insert("D");
+tree.insert("J");
+tree.insert("B");
+tree.insert("E");
+tree.insert("G");
+tree.insert("K");
+tree.insert("A");
+tree.insert("C");
+tree.insert("I");
 
-// const result = [];
+const result = [];
 // tree.levelOrderForEach((e) => {
 //   result.push(e);
 // });
-// console.log(result);
+
+tree.inOrderForEach((e) => {
+  result.push(e);
+});
+console.log(result);
