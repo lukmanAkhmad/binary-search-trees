@@ -207,6 +207,22 @@ function Tree(arr) {
     preOrder(root);
   };
 
+  const postOrderForEach = (callback) => {
+    if (typeof callback !== "function") {
+      throw new Error("Callback is required");
+    }
+
+    function postOrder(root) {
+      if (root === null) return;
+
+      postOrder(root.leftChild);
+      postOrder(root.rightChild);
+      callback(root.data);
+    }
+
+    postOrder(root);
+  };
+
   return {
     includes,
     insert,
@@ -214,6 +230,7 @@ function Tree(arr) {
     levelOrderForEach,
     inOrderForEach,
     preOrderForEach,
+    postOrderForEach,
   };
 }
 
@@ -251,7 +268,12 @@ const result = [];
 // });
 // console.log(result);
 
-tree.preOrderForEach((e) => {
+// tree.preOrderForEach((e) => {
+//   result.push(e);
+// });
+// console.log(result);
+
+tree.postOrderForEach((e) => {
   result.push(e);
 });
 console.log(result);
