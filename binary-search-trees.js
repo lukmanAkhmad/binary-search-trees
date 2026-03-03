@@ -223,6 +223,35 @@ function Tree(arr) {
     postOrder(root);
   };
 
+  const height = (value) => {
+    if (!includes(value)) return undefined;
+
+    if (root === null) return "Tree is null";
+
+    let curr = root;
+
+    while (curr !== null && curr.data !== value) {
+      if (value < curr.data) {
+        curr = curr.leftChild;
+      } else if (value > curr.data) {
+        curr = curr.rightChild;
+      }
+    }
+
+    const valueAsNode = curr;
+
+    function getHeightFromValue(root) {
+      if (root === null) return -1;
+
+      const leftHeight = getHeightFromValue(root.leftChild);
+      const rightHeight = getHeightFromValue(root.rightChild);
+
+      return Math.max(leftHeight, rightHeight) + 1;
+    }
+
+    return getHeightFromValue(valueAsNode);
+  };
+
   return {
     includes,
     insert,
@@ -231,6 +260,7 @@ function Tree(arr) {
     inOrderForEach,
     preOrderForEach,
     postOrderForEach,
+    height,
   };
 }
 
@@ -244,36 +274,7 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
 };
 
-// const arr = [1, 7, 4, 23, 2, 3];
-const arr = [];
+const arr = [1, 7, 4, 23, 2, 3];
+// const arr = [];
 const tree = Tree(arr);
-tree.insert("F");
-tree.insert("D");
-tree.insert("J");
-tree.insert("B");
-tree.insert("E");
-tree.insert("G");
-tree.insert("K");
-tree.insert("A");
-tree.insert("C");
-tree.insert("I");
-
-const result = [];
-// tree.levelOrderForEach((e) => {
-//   result.push(e);
-// });
-
-// tree.inOrderForEach((e) => {
-//   result.push(e);
-// });
-// console.log(result);
-
-// tree.preOrderForEach((e) => {
-//   result.push(e);
-// });
-// console.log(result);
-
-tree.postOrderForEach((e) => {
-  result.push(e);
-});
-console.log(result);
+console.log(tree.height(2));
