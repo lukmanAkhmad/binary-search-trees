@@ -252,6 +252,25 @@ function Tree(arr) {
     return getHeightFromValue(valueAsNode);
   };
 
+  const depth = (value) => {
+    if (!includes(value)) return undefined;
+
+    let sum = 0;
+    let curr = root;
+
+    while (curr !== null && curr.data !== value) {
+      sum++;
+      
+      if (value < curr.data) {
+        curr = curr.leftChild;
+      } else if (value > curr.data) {
+        curr = curr.rightChild;
+      }
+    }
+
+    return sum;
+  };
+
   return {
     includes,
     insert,
@@ -261,6 +280,7 @@ function Tree(arr) {
     preOrderForEach,
     postOrderForEach,
     height,
+    depth,
   };
 }
 
@@ -277,4 +297,5 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
 const arr = [1, 7, 4, 23, 2, 3];
 // const arr = [];
 const tree = Tree(arr);
-console.log(tree.height(2));
+// console.log(tree.height(2));
+console.log(tree.depth(4));
