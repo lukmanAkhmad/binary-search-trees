@@ -226,8 +226,6 @@ function Tree(arr) {
   const height = (value) => {
     if (!includes(value)) return undefined;
 
-    if (root === null) return "Tree is null";
-
     let curr = root;
 
     while (curr !== null && curr.data !== value) {
@@ -260,7 +258,7 @@ function Tree(arr) {
 
     while (curr !== null && curr.data !== value) {
       sum++;
-      
+
       if (value < curr.data) {
         curr = curr.leftChild;
       } else if (value > curr.data) {
@@ -294,8 +292,8 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
 };
 
-const arr = [1, 7, 4, 23, 2, 3];
-// const arr = [];
+// const arr = [1, 7, 4, 23, 2, 3];
+const arr = [];
 const tree = Tree(arr);
-// console.log(tree.height(2));
-console.log(tree.depth(4));
+console.log(tree.height(2));
+// console.log(tree.depth(4));
