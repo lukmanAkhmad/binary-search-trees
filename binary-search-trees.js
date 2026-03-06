@@ -175,9 +175,6 @@ function Tree(arr) {
 
       if (curr.rightChild !== null) queue.push(curr.rightChild);
     }
-
-    // delete this console result
-    // console.log(result);
   };
 
   const inOrderForEach = (callback) => {
