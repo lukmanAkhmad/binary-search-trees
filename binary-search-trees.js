@@ -353,8 +353,17 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
 };
 
-const arr = [1, 7, 4, 23, 2, 3];
-// const arr = [];
+const createArrWithRandomValuesLessThanHundred = () => {
+  const arr = [];
+  for (let i = 0; i < 7; i++) {
+    arr.push(Math.floor(Math.random() * 100));
+  }
+
+  return arr;
+};
+
+// const arr = [1, 7, 4, 23, 2, 3];
+const arr = createArrWithRandomValuesLessThanHundred();
 const tree = Tree(arr);
 
 console.log(tree.isBalanced());
