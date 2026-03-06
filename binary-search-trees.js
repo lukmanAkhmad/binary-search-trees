@@ -172,7 +172,8 @@ function Tree(arr) {
       if (curr.rightChild !== null) queue.push(curr.rightChild);
     }
 
-    console.log(result);
+    // delete this console result
+    // console.log(result);
   };
 
   const inOrderForEach = (callback) => {
@@ -269,6 +270,52 @@ function Tree(arr) {
     return sum;
   };
 
+  const isBalanced = () => {
+    let balanced = true;
+
+    let depthOfNode = 0;
+
+    const heightOfLeftChild = (node) => {
+      let lC = node.leftChild;
+
+      if (lC === null) return 0;
+
+      const lCResult = height(lC.data);
+
+      return lCResult;
+    };
+
+    const heightOfRightChild = (node) => {
+      let rC = node.rightChild;
+
+      if (rC === null) return 0;
+
+      const rCResult = height(rC.data);
+
+      return rCResult;
+    };
+
+    function postOrder(root) {
+      if (root === null) return;
+
+      postOrder(root.leftChild);
+      postOrder(root.rightChild);
+
+      let hLC = heightOfLeftChild(root);
+      let hRC = heightOfRightChild(root);
+
+      depthOfNode = hLC - hRC;
+
+      if (depthOfNode < -1 || depthOfNode > 1) balanced = false;
+    }
+
+    postOrder(root);
+
+    console.log(balanced);
+    if (balanced === false) return false;
+    return balanced;
+  };
+
   return {
     includes,
     insert,
@@ -279,6 +326,7 @@ function Tree(arr) {
     postOrderForEach,
     height,
     depth,
+    isBalanced,
   };
 }
 
@@ -295,5 +343,24 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
 // const arr = [1, 7, 4, 23, 2, 3];
 const arr = [];
 const tree = Tree(arr);
-console.log(tree.height(2));
+// tree.insert(3);
+// tree.insert(2);
+// tree.insert(1);
+// tree.insert(6);
+// tree.insert(4);
+// tree.insert(5);
+// tree.insert(7);
+
+tree.insert(60);
+tree.insert(40);
+tree.insert(70);
+tree.insert(30);
+tree.insert(50);
+tree.insert(49);
+tree.insert(48);
+tree.insert(47);
+
+// console.log(tree.height(2));
 // console.log(tree.depth(4));
+console.log(tree.isBalanced());
+
