@@ -311,7 +311,6 @@ function Tree(arr) {
 
     postOrder(root);
 
-    // console.log(balanced);
     if (balanced === false) return false;
     return balanced;
   };
