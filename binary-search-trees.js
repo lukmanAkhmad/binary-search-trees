@@ -11,9 +11,13 @@ function Node(dataVal = null) {
 }
 
 function Tree(arr) {
-  const sortArrWithoutDuplicate = arr
-    .sort((a, b) => a - b)
-    .filter((el, indx, arr) => el !== arr[indx - 1]);
+  const sortArrWithoutDuplicate = (arr) => {
+    const arrResult = arr
+      .sort((a, b) => a - b)
+      .filter((el, indx, arr) => el !== arr[indx - 1]);
+
+    return arrResult;
+  };
 
   const buildTree = (arr) => {
     const start = 0;
@@ -29,7 +33,7 @@ function Tree(arr) {
     return root;
   };
 
-  let root = buildTree(sortArrWithoutDuplicate);
+  let root = buildTree(sortArrWithoutDuplicate(arr));
   prettyPrint(root);
 
   const includes = (value) => {
@@ -272,7 +276,6 @@ function Tree(arr) {
 
   const isBalanced = () => {
     let balanced = true;
-
     let depthOfNode = 0;
 
     const heightOfLeftChild = (node) => {
@@ -311,9 +314,22 @@ function Tree(arr) {
 
     postOrder(root);
 
-    console.log(balanced);
+    // console.log(balanced);
     if (balanced === false) return false;
     return balanced;
+  };
+
+  const rebalance = () => {
+    const newArray = [];
+
+    levelOrderForEach((e) => {
+      newArray.push(e);
+    });
+
+    const arrResult = sortArrWithoutDuplicate(newArray);
+
+    root = buildTree(arrResult);
+    prettyPrint(root);
   };
 
   return {
@@ -327,6 +343,7 @@ function Tree(arr) {
     height,
     depth,
     isBalanced,
+    rebalance,
   };
 }
 
@@ -340,27 +357,31 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   prettyPrint(node.leftChild, `${prefix}${isLeft ? "    " : "│   "}`, true);
 };
 
-// const arr = [1, 7, 4, 23, 2, 3];
-const arr = [];
+const arr = [1, 7, 4, 23, 2, 3];
+// const arr = [];
 const tree = Tree(arr);
-// tree.insert(3);
-// tree.insert(2);
-// tree.insert(1);
-// tree.insert(6);
-// tree.insert(4);
-// tree.insert(5);
-// tree.insert(7);
 
-tree.insert(60);
-tree.insert(40);
-tree.insert(70);
-tree.insert(30);
-tree.insert(50);
-tree.insert(49);
-tree.insert(48);
-tree.insert(47);
-
-// console.log(tree.height(2));
-// console.log(tree.depth(4));
 console.log(tree.isBalanced());
-
+const preOrder = [];
+const postOrder = [];
+const inOrder = [];
+tree.preOrderForEach((e) => preOrder.push(e));
+tree.postOrderForEach((e) => postOrder.push(e));
+tree.inOrderForEach((e) => inOrder.push(e));
+console.log(`preOrder ${preOrder}`);
+console.log(`postOrder ${postOrder}`);
+console.log(`inOrder ${inOrder}`);
+tree.insert(101);
+tree.insert(105);
+console.log(tree.isBalanced());
+tree.rebalance();
+console.log(tree.isBalanced());
+const newPreOrder = [];
+const newPostOrder = [];
+const newInOrder = [];
+tree.preOrderForEach((e) => newPreOrder.push(e));
+tree.postOrderForEach((e) => newPostOrder.push(e));
+tree.inOrderForEach((e) => newInOrder.push(e));
+console.log(`newPreOrder ${newPreOrder}`);
+console.log(`newPostOrder ${postOrder}`);
+console.log(`newInOrder ${newInOrder}`);
